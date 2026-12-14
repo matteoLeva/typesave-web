@@ -149,6 +149,8 @@ details{border-top:1px solid var(--line);margin-top:14px}
 summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
 pre{white-space:pre-wrap;font:500 13px/1.5 Manrope,sans-serif;background:var(--bg);border-radius:14px;padding:14px;max-height:200px;overflow:auto}
 details li{margin:0 0 6px 20px;font-size:14px}
+.regalo li{margin:0 0 8px 20px;font-size:15px}.regalo ul{margin:6px 0 14px}
+a.btn{text-decoration:none}
 
 /* guida e notifiche */
 .saluto{display:block;width:120px;height:140px;margin:0 auto 8px;object-fit:contain}
@@ -369,9 +371,60 @@ document.addEventListener('click', (e) => {
 addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#popup').classList.remove('on'); });
 addEventListener('hashchange', mostra);
 if (/android/i.test(navigator.userAgent)) $('[data-so=and]').click();
-/* Calendario: la casella N si apre il giorno 13+N. I regali futuri NON stanno nella pagina: si aggiungono qui giorno per giorno */
+/* Calendario: la casella N si apre il giorno 13+N. I regali futuri NON stanno nella pagina: si aggiungono qui giorno per giorno.
+   ATTENZIONE: questo repo è pubblico. Qui sotto ci sono anche caselle non ancora aperte: pubblicarne una alla volta, insieme ai file in regali/ */
 const REGALI = {
-  1: { titolo: 'Pesky, il tuo cercatore di skill', testo: 'Il primo regalo ce l’hai in mano. Mettilo sulla Home, così domani apri la casella 2 con un tocco.' }
+  1: { titolo: 'Pesky, il tuo cercatore di skill', testo: 'Il primo regalo ce l’hai in mano. Mettilo sulla Home, così domani apri la casella 2 con un tocco.' },
+  2: { titolo: '1 miliardo di token per Muse, gratis', testo: 'Si attiva così:<br>1. registrati su Muse<br>2. in alto a destra premi il regalo<br>3. «Riscatta», in alto a sinistra<br>4. inserisci il codice R93B2U<br><br>Se non te lo prende, rispondi alla mail.', codice: 'R93B2U' },
+  3: { titolo: 'Il mio file di montaggio', testo: 'Sono le 8 mosse che uso per montare i reel parlati.<br>Scarica il file, dallo a Claude Code insieme al video e scrivi «Monta questo video seguendo il preset».<br>Serve il computer, e Claude Code è a pagamento.', file: 'regali/montaggio-sssuperfast.md', bottone: 'Scarica il file' },
+  4: { titolo: 'Il format di Giuseppe Morini', testo: 'Il suo reel ha fatto 500 commenti e 200.000 views. La struttura è questa, le parole mettile tue.', corpo: `<ol>
+    <li><b>Gancio.</b> «[Una cosa che tutti danno per buona] non ti racconta la verità.»</li>
+    <li><b>Il perché.</b> Cosa non dicono a chi ti guarda.</li>
+    <li><b>Come sta adesso.</b> Tre parole in cui si riconosce.</li>
+    <li><b>Apri un cerchio.</b> La cosa che quasi tutti ignorano.</li>
+    <li><b>La tua prova.</b> Da dove partivi, cosa hai fatto, in quanti giorni è cambiato. Solo numeri veri.</li>
+    <li><b>Dove arriva.</b> Cosa cambia per lui.</li>
+    <li><b>Invito.</b> Link nel profilo, oppure «scrivimi [PAROLA] in privato».</li>
+    <li><b>Il valore.</b> Un dato con la sua fonte, cosa significa, e chiudi con una domanda su di lui.</li></ol>` },
+  5: { titolo: 'Il Gancio S.P.A.C.C.A.™', testo: 'Una lezione dal corso ganci ssSuperfast, 31 minuti. Guardala prima di girare il prossimo video.', link: 'https://www.loom.com/share/43feaa8c20874f118dcfbd346ac177cd', bottone: 'Guarda la lezione' },
+  6: { titolo: '8 step contro la paura della fotocamera', testo: 'Si fanno ogni volta, prima di registrare.', corpo: `<ol>
+    <li><b>Rendi la telecamera tua amica.</b> Parlale come a un amico e mettiti il tuo vestito preferito.</li>
+    <li><b>Presentati bene.</b> Al posto di «umm» e «ahh» stai in silenzio. Muovi le mani, metti energia.</li>
+    <li><b>Struttura il contenuto.</b> Punti elenco, non il copione parola per parola. Scrivi come parli.</li>
+    <li><b>Sii te stesso.</b> Imperfezioni comprese.</li>
+    <li><b>Il montaggio è la tua rete.</b> Gli errori si tagliano. Fai tutte le riprese che ti servono.</li>
+    <li><b>Riguardati.</b> Ti abitui alla tua voce e ai tuoi modi.</li>
+    <li><b>Inizia in privato.</b> Senza nessuno che guarda.</li>
+    <li><b>I 5 minuti.</b> Prima di registrare, parla 5 minuti di qualsiasi cosa alla telecamera.</li></ol>` },
+  7: { titolo: 'Checklist prima di pubblicare', testo: 'Passala prima di premere «Pubblica».', corpo: `<b>Prima di registrare</b><ul>
+    <li>Qualcuno lo condividerebbe?</li>
+    <li>Il 90% del tempo va sul gancio (negativo è meglio).</li>
+    <li>Nel primo secondo c’è un motivo per restare, nei primi 3 per guardare.</li></ul>
+    <b>Mentre registri</b><ul>
+    <li>Guarda la fotocamera.</li><li>Occhio a corpo ed espressioni.</li><li>Voce viva, che sale e scende.</li></ul>
+    <b>Montaggio</b><ul>
+    <li>Taglia i silenzi.</li>
+    <li>Gancio scritto dal primo secondo.</li>
+    <li>Nessuna clip senza testo.</li>
+    <li>Testo leggibile al 100%: blu, rosso, bianco, nero, arancione, viola. Niente colori chiari.</li>
+    <li>Corsivo al massimo su 1 parola.</li>
+    <li>Niente GIF inutili.</li>
+    <li>Niente testo troppo in alto o in basso, lo coprono i tasti.</li></ul>
+    <b>Prima di pubblicare</b><ul>
+    <li>Musica.</li>
+    <li>Descrizione con le parole chiave: cosa scriveresti per cercare un video così?</li>
+    <li>2 o 3 hashtag.</li>
+    <li>Copertina con un fermo immagine interessante, testo al centro, massimo 3 righe, viso scoperto.</li>
+    <li>Commenti aperti e video pubblico.</li></ul>` },
+  8: { titolo: 'I 4 criteri T.S.C.R.', testo: 'Dai al gancio un voto da 0 a 10 su ognuno. Se uno sta sotto 8, riscrivi.', corpo: `<ol>
+    <li><b>Tensione emotiva.</b> Senti qualcosa già nella prima frase? Serve un pericolo o un desiderio concreto.</li>
+    <li><b>Specificità.</b> È una scena precisa o va bene per chiunque? Usa numeri, oggetti, parole di chi ti guarda.</li>
+    <li><b>Curiosità.</b> Devi restare per sapere come va a finire? La risposta non sta nel gancio.</li>
+    <li><b>Rilevanza.</b> La persona giusta si sente chiamata entro 2 secondi?</li></ol>` },
+  /* 9: link tolto apposta. Si rimette (link: 'https://matteoleva.notion.site/Notion-ssSuperFast-9582ebb866db43e887c382da6d6ae3f7', bottone: 'Apri il Notion') dopo aver ripulito la pagina degli allegati */
+  9: { titolo: 'Il Notion ssSuperfast', testo: 'Il corso su Notion in 4 fasi: le basi, come usarlo, scrittura e collaborazione.<br>Il link per aprirlo lo trovi qui tra poco.' },
+  10: { titolo: 'La skill per fare cartoni con la tua voce', testo: 'Ti propone 10 idee e scrive il testo. Tu registri la voce e lui monta un cartone verticale, con musica ed effetti: personaggi 2D con la testa tonda, in un mondo 3D.<br>È una skill: scarica il file e caricalo su Muse.', file: 'regali/cartoon-reel-muse.zip', bottone: 'Scarica la skill' },
+  11: { titolo: 'La tua analisi social, gratis', testo: 'Una call di 20 minuti con me: guardo il tuo profilo e ti dico cosa cambierei. 20 posti, date da gennaio.', link: 'mailto:matteo@matteoleva.com?subject=Analisi%20social', bottone: 'Prenota la tua analisi' }
 };
 const oggi = () => { const d = new Date(); return d < new Date(2026, 11, 14) ? 0 : Math.min(12, Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(2026, 11, 14)) / 864e5 + 1.5)); };
 let aperte = new Set();
@@ -417,7 +470,9 @@ function apriCasella(b) {
   const r = REGALI[n] || { titolo: 'Regalo in preparazione', testo: 'Lo trovi qui e nella mail di quel giorno.' };
   $('#dentro').innerHTML = `<div class="testa"><span class="ico" style="background:#fff0c2"><img src="assets/gift.svg" alt=""></span><h2>Casella ${n}</h2><button class="chiudi" data-chiudi aria-label="Chiudi"><img src="assets/chiudi.svg" alt=""></button></div>
     <h3 style="font-size:20px">${r.titolo}</h3><p style="margin-bottom:16px;font-size:16px">${r.testo}</p>
-    ${n === 1 ? '<button class="btn" data-va="guida">Mettilo sulla Home</button>' : ''}`;
+    ${n === 1 ? '<button class="btn" data-va="guida">Mettilo sulla Home</button>' : ''}${r.codice ? `<button class="btn" data-copia="${r.codice}"><img src="assets/copy.svg" alt="">Copia il codice</button>` : ''}
+    ${r.corpo ? `<div class="regalo">${r.corpo}</div>` : ''}
+    ${r.file ? `<a class="btn" href="${r.file}" download>${r.bottone}</a>` : r.link ? `<a class="btn" href="${r.link}" target="_blank" rel="noopener">${r.bottone}</a>` : r.segnaposto ? `<p class="dopo">${r.segnaposto}</p>` : ''}`;
   $('#popup').classList.add('on');
 }
 $('#caselle').addEventListener('click', (e) => { const b = e.target.closest('[data-casella]'); if (b) apriCasella(b); });
