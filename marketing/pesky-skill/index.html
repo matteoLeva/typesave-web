@@ -433,10 +433,9 @@ const REGALI = {
     <li><b>Specificità.</b> È una scena precisa o va bene per chiunque? Usa numeri, oggetti, parole di chi ti guarda.</li>
     <li><b>Curiosità.</b> Devi restare per sapere come va a finire? La risposta non sta nel gancio.</li>
     <li><b>Rilevanza.</b> La persona giusta si sente chiamata entro 2 secondi?</li></ol>` },
-  /* 9: link tolto apposta. Si rimette (link: 'https://matteoleva.notion.site/Notion-ssSuperFast-9582ebb866db43e887c382da6d6ae3f7', bottone: 'Apri il Notion') dopo aver ripulito la pagina degli allegati */
-  9: { titolo: 'Il Notion ssSuperfast', testo: 'Il corso su Notion in 4 fasi: le basi, come usarlo, scrittura e collaborazione.<br>Il link per aprirlo lo trovi qui tra poco.' },
+  9: { titolo: 'Il Notion ssSuperfast', testo: 'Il corso su Notion in 4 fasi: le basi, come usarlo, scrittura e collaborazione.<br>Premi «Duplica» e la copia è tua.', link: 'https://matteoleva.notion.site/Notion-ssSuperFast-9582ebb866db43e887c382da6d6ae3f7', bottone: 'Apri il Notion' },
   10: { titolo: 'La skill per fare cartoni con la tua voce', testo: 'Ti propone 10 idee e scrive il testo. Tu registri la voce e lui monta un cartone verticale, con musica ed effetti: personaggi 2D con la testa tonda, in un mondo 3D.<br>È una skill: scarica il file e caricalo su Muse.', file: 'regali/cartoon-reel-muse.zip', bottone: 'Scarica la skill' },
-  11: { titolo: 'La tua analisi social, gratis', testo: 'Una call di 20 minuti con me: guardo il tuo profilo e ti dico cosa cambierei. 20 posti, date da gennaio.', link: 'mailto:matteo@matteoleva.com?subject=Analisi%20social', bottone: 'Prenota la tua analisi' }
+  11: { titolo: 'La tua analisi social, gratis', testo: 'Una call di 20 minuti con me: guardo il tuo profilo e ti dico cosa cambierei. 20 posti, date da gennaio.', link: 'https://cal.com/matteoleva/analisi-profilo', bottone: 'Prenota la tua analisi' }
 };
 const oggi = () => { const d = new Date(); return d < new Date(2026, 11, 14) ? 0 : Math.min(12, Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(2026, 11, 14)) / 864e5 + 1.5)); };
 let aperte = new Set();
