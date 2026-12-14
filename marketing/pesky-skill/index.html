@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="/marketing/pesky-skill/">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icona-180.png">
+<meta name="apple-mobile-web-app-title" content="Pesky">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fb">
+<title>Pesky · le skill del momento</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--blu:#2f8fe0;--blu2:#1464b4;--ink:#101828;--mu:#667085;--bg:#f4f7fb;--card:#fff;--line:#e4e9f1;--su:#0f9d58;--giu:#d9443b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{color:var(--ink);font:500 15px/1.45 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:430px;margin:0 auto;min-height:100dvh;padding:calc(12px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+h1{font-size:30px}h2{font-size:21px}p{text-wrap:pretty}
+.mu{color:var(--mu)}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:16px;background:var(--blu2);color:#fff;font-weight:800;font-size:17px;transition:transform .12s cubic-bezier(.23,1,.32,1)}
+.btn:active,.skill:active,.home:active{transform:scale(.975)}
+.btn img{width:19px;height:19px;filter:brightness(0) invert(1)}
+.link{display:block;width:100%;min-height:44px;font-weight:700;color:var(--blu2)}
+.screen{display:none}.screen.on{display:block}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;letter-spacing:-.02em}
+
+/* Pesky */
+.palco{position:relative;width:96px;height:96px;margin:0 auto;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(16,24,40,.10)}
+.palco{cursor:pointer}.palco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateY(-4px) scale(.94)}.palco video[hidden]{display:none}
+.stato{position:relative;z-index:1;display:flex;justify-content:center;margin:-13px 0 16px}
+.stato>span{display:flex;flex-direction:column;align-items:center;min-width:128px;background:#fff;border-radius:18px;padding:6px 16px 7px;box-shadow:0 4px 18px rgba(16,24,40,.12)}
+.stato b{font-weight:800;font-size:15px;line-height:1.25}
+.stato small{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--mu);line-height:1.3}
+.stato small img{width:13px;height:13px}
+.puntini::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:punti 1.2s steps(4) infinite}
+@keyframes punti{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+
+/* riquadro reel */
+.reel{background:var(--ink);color:#fff;border-radius:22px;padding:18px}
+.reel .loghi{display:flex;gap:8px;margin-bottom:10px}
+.reel .loghi span{width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.reel .loghi img{width:18px;height:18px}
+.reel p{color:#c3cbdb;font-size:14px;margin:4px 0 12px}
+.reel form{display:flex;gap:8px}
+.reel input{flex:1;min-width:0;height:48px;border-radius:13px;border:0;padding:0 14px;font-size:16px;color:var(--ink);background:#fff}
+.reel form button{height:48px;padding:0 16px;border-radius:13px;background:var(--blu);color:#fff;font-weight:800}
+.reel output{display:block;font-size:13px;color:#ffd97a;margin-top:10px}
+.reel output:empty{display:none}
+
+/* sulla Home */
+.casa{position:relative}.casa[hidden]{display:none}.casa .home{padding-right:48px}
+.via{position:absolute;right:4px;top:50%;margin-top:-22px;width:44px;height:44px;display:grid;place-items:center}
+.casa .via img{width:18px;height:18px;filter:none;opacity:.55}
+.home{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;width:100%;text-align:left;margin-top:12px;padding:14px;border-radius:22px;background:#dcecfb;transition:transform .12s}
+.home>span:first-child{width:48px;height:48px;border-radius:14px;background:var(--blu2);display:grid;place-items:center}
+.home img{width:24px;height:24px;filter:brightness(0) invert(1)}
+.home b{display:block;font-weight:800}
+.home small{display:block;font-size:13px;color:#35506e}
+
+/* lista */
+.intesta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:26px 0 8px}
+.esempio{font-size:11px;font-weight:800;background:#fff1c7;color:#7a5600;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.skill{display:grid;grid-template-columns:46px minmax(0,1fr) 74px;gap:11px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px;margin-bottom:10px;transition:transform .12s}
+.skill>span{display:block}
+.ico{width:46px;height:46px;border-radius:14px;display:grid!important;place-items:center}
+.ico img{width:23px;height:23px}
+.nome{display:block;font-size:13px}
+.desc{display:block;font-size:13.5px;line-height:1.35;color:#344054;margin:3px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:10.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;border-radius:7px;padding:4px 7px;background:#eef1f6;color:#475467;white-space:nowrap}
+.chip.free{background:#dcf5e7;color:#0a6b3d}.chip.pay{background:#ffe9c2;color:#8a5200}
+.colonna{display:flex!important;flex-direction:column;align-items:center;gap:6px}.trend{align-items:center!important;gap:5px}
+.stelle{display:inline-flex;align-items:center;gap:4px;background:#fff4cc;border-radius:999px;padding:6px 10px 6px 8px;white-space:nowrap}
+.stelle svg,.grande strong svg{width:17px!important;height:17px!important;fill:#f5b301;stroke:#f5b301;stroke-width:1.6;stroke-linejoin:round}
+.stelle b{font-size:14px;font-weight:800;color:#6b4a00}
+.trend small{color:var(--mu)}
+.nuova{background:#e3f0fd;color:var(--blu2);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800}
+.grande strong svg{width:26px!important;height:26px!important;vertical-align:-2px;margin-right:6px}
+.data{display:block;font-size:11px;font-weight:700;color:var(--mu);white-space:nowrap}
+.chip.dove{display:inline-flex;align-items:center;padding:3px 7px}.chip.dove img{width:14px;height:14px;opacity:.7}
+.trend{display:flex!important;flex-direction:column;align-items:flex-end;justify-content:center;font-variant-numeric:tabular-nums}
+.trend svg{width:66px;height:34px;overflow:visible}
+.trend b{font-size:13.5px;font-weight:800;white-space:nowrap}
+.trend small{font-size:11px;font-weight:700}
+.su{color:var(--su)}.piatto{color:var(--mu)}.giu{color:var(--giu)}
+
+/* calendario dell'Avvento: 12 caselle, dal 14 al 25 dicembre */
+.avvento{margin-bottom:12px}
+.avvento header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 10px}
+.avvento h2{font-size:18px;white-space:nowrap}
+.conto{font-size:12px;font-weight:800;background:#fff4cc;color:#6b4a00;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.caselle{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:84px;gap:8px}
+.casella{position:relative;overflow:hidden;border-radius:18px;text-align:left;color:var(--ink);transition:transform .12s}
+.casella:active{transform:scale(.95)}
+.casella strong{position:absolute;left:10px;top:6px;font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.casella .segno{position:absolute;right:8px;top:7px;font-size:17px;font-weight:700;line-height:1}
+.casella .segno img{width:14px;height:14px;opacity:.45}
+.casella .ogg{position:absolute;right:2px;bottom:0;width:60%;height:60%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 4px 6px rgba(16,24,40,.18));transition:transform .25s cubic-bezier(.23,1,.32,1)}
+.casella.larga{grid-column:span 2}.casella.larga .ogg{width:48%;height:84%;right:8px}
+.casella.larga small{position:absolute;left:10px;bottom:9px;font-size:11px;font-weight:700;opacity:.55}
+.casella.bloccata .ogg{opacity:.7;filter:saturate(.75)}
+.casella.aperta .segno{width:20px;height:20px;border-radius:50%;background:var(--su);display:grid;place-items:center}
+.casella.aperta .segno img{width:12px;height:12px;opacity:1;filter:brightness(0) invert(1)}
+.casella.grande{grid-column:span 2;grid-row:span 2;background:linear-gradient(155deg,#f0453a,#c81e1e)!important;color:#fff;box-shadow:0 10px 24px rgba(200,30,30,.3)}
+.casella.grande strong{font-size:52px;left:14px;top:8px}
+.casella.grande .ogg{width:66%;height:62%;right:4px;bottom:36px;opacity:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));animation:galleggia 3s ease-in-out infinite}
+.casella.grande .vai{position:absolute;left:10px;right:10px;bottom:10px;min-height:36px;border-radius:999px;background:#fff;color:#b51c1c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;animation:chiama 2.6s ease-in-out infinite}
+.casella.grande.aperta .segno{right:10px;top:10px}
+.casella.finale{grid-column:1/-1;background:linear-gradient(120deg,#1f7a52,#0f4f35)!important;color:#fff}
+.casella.finale .ogg{width:30%;height:100%;right:14px}.casella.finale strong{left:16px;top:12px;font-size:34px}.casella.finale small{position:absolute;left:16px;bottom:10px;font-size:15px;font-weight:800}
+.casella.no{animation:no .35s}
+@media (hover:hover) and (pointer:fine){.casella:hover .ogg{transform:scale(1.1) rotate(-6deg)}}
+@keyframes galleggia{50%{translate:0 -6px;rotate:4deg}}
+@keyframes chiama{0%,70%,100%{transform:none}76%{transform:rotate(-3deg) scale(1.05)}84%{transform:rotate(3deg) scale(1.05)}92%{transform:rotate(-1deg)}}
+@keyframes no{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.sotto-cal{font-size:13px;font-weight:700;color:var(--mu);text-align:center;margin-top:10px}
+.coriandolo{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:8;pointer-events:none;animation:cade 1.6s cubic-bezier(.3,.6,.7,1) forwards}
+@keyframes cade{to{transform:translateY(105vh) rotate(640deg);opacity:.6}}
+#elenco .reel{margin:2px 0 12px}
+
+.firma{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;margin-top:14px;color:var(--mu);font-weight:800;font-size:13px;text-decoration:none}
+.firma img{width:15px;height:15px;opacity:.7}
+
+/* popup */
+.velo{position:fixed;inset:0;background:rgba(16,24,40,.45);display:none;z-index:5}
+.velo.on{display:flex}
+.foglio{margin:auto auto 0;width:100%;max-width:430px;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:26px 26px 0 0;padding:18px 18px calc(26px + env(safe-area-inset-bottom));animation:su .34s cubic-bezier(.32,.72,0,1)}
+@keyframes su{from{transform:translateY(100%)}}
+.testa{display:grid;grid-template-columns:46px 1fr 44px;gap:12px;align-items:center}
+.chiudi{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.chiudi img{width:18px}
+.grande{display:flex;justify-content:space-between;align-items:flex-end;margin:18px 0;padding:14px;border-radius:16px;background:var(--bg)}
+.grande strong{display:block;font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.grande svg{width:150px;height:56px;overflow:visible}
+.foglio h3{font-size:15px;margin:20px 0 10px}
+.video{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.video a{position:relative;display:block;aspect-ratio:9/15;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;font-size:11px;font-weight:800}
+.video a>img.logo{position:absolute;left:8px;top:8px;width:16px;height:16px;filter:brightness(0) invert(1)}
+.video a>img.play{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;filter:brightness(0) invert(1)}
+.video a span{position:absolute;left:8px;bottom:8px}
+.dopo{font-size:13px;color:var(--mu);text-align:center;margin-top:8px}
+details{border-top:1px solid var(--line);margin-top:14px}
+summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+pre{white-space:pre-wrap;font:500 13px/1.5 Manrope,sans-serif;background:var(--bg);border-radius:14px;padding:14px;max-height:200px;overflow:auto}
+details li{margin:0 0 6px 20px;font-size:14px}
+
+/* guida e notifiche */
+.saluto{display:block;width:120px;height:140px;margin:0 auto 8px;object-fit:contain}
+.guida{text-align:center}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#e6ecf4;border-radius:14px;padding:4px;margin:18px 0 12px}
+.seg button{min-height:44px;border-radius:11px;font-weight:800}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(16,24,40,.12)}
+ol.passi{list-style:none;text-align:left}
+.passi li{display:grid;grid-template-columns:30px 1fr 48px;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:8px}
+.passi .n{width:30px;height:30px;border-radius:50%;background:var(--blu2);color:#fff;display:grid;place-items:center;font-weight:800}
+.passi b{display:block;font-weight:800}.passi small{display:block;color:var(--mu);font-size:13px}
+.passi .tasto{width:48px;height:48px;border-radius:13px;background:#dcecfb;display:grid;place-items:center}
+.passi .tasto img{width:22px}
+.centro{min-height:calc(100dvh - 90px);display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;white-space:nowrap}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+
+<section class="screen on" id="lista">
+  <div class="palco" id="pesky" role="img" aria-label="Pesky">
+    <video id="v-saluta" src="assets/pesky-saluta.mp4" poster="assets/pesky-saluta.jpg" muted playsinline preload="auto"></video>
+    <video id="v-extra" muted playsinline preload="none" hidden></video>
+    <video id="v-lavora" src="assets/pesky-lavora.mp4" poster="assets/pesky-lavora.jpg" muted playsinline loop preload="auto" hidden></video>
+  </div>
+  <div class="stato"><span role="status"><b>Pesky</b><small><img src="assets/wrench.svg" alt=""><span id="stato">sta lavorando</span></small></span></div>
+
+  <section class="avvento" aria-labelledby="titolo-avvento">
+    <header><h2 id="titolo-avvento">Calendario dell’Avvento</h2><span class="conto" id="conto"></span></header>
+    <div class="caselle" id="caselle"></div>
+    <p class="sotto-cal" id="prossima"></p>
+  </section>
+
+  <div class="casa" id="casa">
+    <button class="home" data-va="guida"><span><img src="assets/square-plus.svg" alt=""></span><span><b>Metti Pesky sulla Home</b><small>Lo apri con un tocco, come un’app.</small></span></button>
+    <button class="via" id="via" aria-label="L’ho già fatto, nascondi"><img src="assets/chiudi.svg" alt=""></button>
+  </div>
+
+  <div class="intesta"><h2>Skill in tendenza</h2></div>
+  <div id="elenco"></div>
+  <div class="reel">
+    <div class="loghi"><span><img src="assets/tiktok.svg" alt="TikTok"></span><span><img src="assets/instagram.svg" alt="Instagram"></span></div>
+    <h2>Installa skill da un Reel</h2>
+    <p>Incolla il link. Pesky guarda il video, trova la skill e te la mette pronta.</p>
+    <form id="daReel" novalidate><input id="url" type="text" readonly placeholder="Incolla il link" aria-label="Link del video"><button>Cerca</button></form>
+  </div>
+  <a class="firma" href="https://www.tiktok.com/@matteoleva_official" target="_blank" rel="noopener"><img src="assets/tiktok.svg" alt="">Creato da Matteo Leva</a>
+</section>
+
+<section class="screen guida" id="guida">
+  <img class="saluto" src="assets/pesky-saluta.webp" alt="">
+  <h1>Mettimi sul telefono</h1>
+  <p class="mu" style="margin-top:8px">Il regalo numero 1. Ci metti un minuto.</p>
+  <div class="seg" role="group" aria-label="Il tuo telefono"><button data-so="ios" aria-pressed="true">iPhone</button><button data-so="and" aria-pressed="false">Android</button></div>
+  <div id="ios">
+    <ol class="passi">
+      <li><span class="n">1</span><span><b>Tocca Condividi</b><small>In basso in Safari. Se non la vedi, tocca i tre puntini.</small></span><span class="tasto"><img src="assets/share.svg" alt=""></span></li>
+      <li><span class="n">2</span><span><b>Aggiungi alla schermata Home</b><small>Scorri il menu. A volte è sotto «Vedi altro».</small></span><span class="tasto"><img src="assets/square-plus.svg" alt=""></span></li>
+      <li><span class="n">3</span><span><b>Tocca Aggiungi</b><small>Lascia acceso «Apri come app web».</small></span><span class="tasto"><img src="assets/check.svg" alt=""></span></li>
+      <li><span class="n">4</span><span><b>Apri l’icona nuova</b><small>La trovi sulla Home.</small></span><span class="tasto"><img src="assets/pesky.png" alt="" style="width:36px;height:36px;border-radius:50%"></span></li>
+    </ol>
+    <p class="mu" style="font-size:13px">Non trovi quelle voci? Forse sei dentro l’app della posta.</p>
+    <button class="link" data-copia="https://sssuperfast.com/marketing/pesky-skill">Copia il link e aprimi in Safari</button>
+  </div>
+  <div id="and" hidden>
+    <p>Apri i tre puntini di Chrome e scegli «Aggiungi a schermata Home».</p>
+  </div>
+  <button class="btn" data-va="lista" style="margin-top:14px">Fatto, fammi vedere</button>
+</section>
+
+</main>
+
+<div class="velo" id="popup"><div class="foglio" role="dialog" aria-modal="true" id="dentro"></div></div>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* testo CIBO: di Matteo, 12/12/2026, parola per parola (da sites/matteoleva.com/api/_prompt.js) */
+const CIBO = `Crea uno Spazio chiamato Calorie Tracker per tracciare calorie e macro in modo semplice e veloce, ispirato a Cal AI.
+Funzione principale:
+Posso scattare o caricare una foto del cibo e l’AI analizza automaticamente il pasto: stima calorie, proteine, carboidrati e grassi, con breakdown degli ingredienti quando possibile. Posso correggere facilmente la porzione o gli alimenti se l’AI sbaglia qualcosa.
+Notifiche:
+Mandami una notifica gentile alle 13:00 per ricordarmi di loggare il pranzo e una alle 20:30 per la cena. Le notifiche devono essere brevi e invitanti (es. “È ora di pranzo, scatta una foto al tuo piatto”).
+Dashboard principale (bella da vedere):
+•  Design moderno, pulito e elegante (tema chiaro/scuro, colori soft, card arrotondate, tipografia chiara).
+•  In alto: calorie rimanenti oggi + anelli di progresso per proteine, carboidrati e grassi.
+•  Sotto: i pasti della giornata (Colazione, Pranzo, Cena, Snack) con anteprima foto e calorie.
+•  Pulsante grande e visibile “Scatta foto” o “Aggiungi pasto”.
+•  Piccoli widget per acqua e peso (opzionali ma utili).
+Altre funzioni utili:
+•  Storico giornaliero e settimanale con grafici semplici di calorie e macro.
+•  Possibilità di impostare obiettivo calorico giornaliero e split macro.
+•  Editing rapido dopo la foto (modifica porzione, aggiungi/rimuovi ingredienti).
+•  Possibilità di aggiungere pasti anche a voce o digitando (fallback).
+•  Streak giornaliero e piccolo riepilogo “Come stai andando questa settimana”.
+•  Galleria dei pasti passati con foto.
+Lo Spazio deve essere visivamente piacevole, minimale ma ricco di dettagli utili, e far sembrare il tracciamento calorie qualcosa di leggero e non stressante.`;
+
+/* stelle: lette da GitHub il 14/12/2026. Le views dei video entrano quando ci sono quelle vere */
+const ITEMS = [
+ {id:'wrapped', nome:'/wrapped', d:'Il riassunto del tuo anno con l’AI.', img:'calendar-days', col:'#fff0c2', app:'ChatGPT', paga:false, pc:false, data:'14 dic',
+  url:'https://chatgpt.com/?q=', prompt:'Guarda le nostre conversazioni di quest’anno e fammi il mio riassunto: le 3 cose su cui ti ho chiesto più aiuto, una cosa che ho imparato e una che continuo a rimandare. Se di me ricordi poco, dimmelo e fammi 5 domande.'},
+ {id:'umano', stelle:'80,5k', nome:'/humanizer', d:'Toglie dai testi le frasi da robot.', img:'pen-line', col:'#d9ecff', app:'Claude', paga:false, pc:false, data:'14 dic',
+  url:'https://claude.ai/new?q=', prompt:'Riscrivi il testo che ti incollo qui sotto togliendo tutto quello che suona scritto da un’AI. Tieni il mio tono, non aggiungere niente.\n\nTesto:\n', repo:'https://github.com/blader/humanizer'},
+ {id:'cibo', nome:'/calorie', d:'Fotografi il piatto, ti dice calorie e macro.', img:'utensils', col:'#dcf5e7', app:'Muse', paga:false, pc:false, data:'12 dic',
+  url:'https://muse.ai/', incolla:true, prompt:CIBO},
+ {id:'slide', stelle:'1,3k', nome:'/hire-your-mck', d:'Slide da consulente, senza numeri inventati.', img:'presentation', col:'#ffe3d3', app:'Claude', paga:false, pc:false, data:'12 dic',
+  url:'https://claude.ai/new?q=', prompt:'Devo preparare una presentazione. Prima di scrivere le slide fammi le domande che ti servono, una alla volta. Ogni numero deve avere una fonte: se non ce l’hai, chiedimelo.', repo:'https://github.com/brianlee0113/hire-your-mck'},
+ {id:'video', stelle:'1,5k', nome:'/video-effects', d:'Effetti per i video in cui parli in camera.', img:'clapperboard', col:'#ffdbe1', app:'Claude Code', paga:true, pc:true, data:'11 dic',
+  url:'https://github.com/Vibha-Ramprakash/claude-video-effects'}
+];
+
+const $ = (s) => document.querySelector(s);
+const STELLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.3.8-4.6 4.4 1.2 6.3L12 17l-5.7 3 1.2-6.3L2.9 9.3l6.3-.8z"/></svg>';
+const stelle = (i) => i.stelle ? `<span class="stelle">${STELLA}<b>${i.stelle}</b></span><small>su GitHub</small>` : '<span class="nuova">Nuova</span>';
+const chips = (i) => `<span class="chips"><span class="chip ${i.paga ? 'pay' : 'free'}">${i.paga ? 'A pagamento' : 'Gratis'}</span><span class="chip dove"><img src="assets/${i.pc ? 'monitor' : 'smartphone'}.svg" alt="${i.pc ? 'Da computer' : 'Da telefono'}"></span></span>`;
+const ico = (i) => `<span class="ico" style="background:${i.col}"><img src="assets/${i.img}.svg" alt=""></span>`;
+$('#elenco').innerHTML = ITEMS.map((i) => `<button class="skill" data-apri="${i.id}"><span class="colonna">${ico(i)}<span class="data">${i.data}</span></span><span><span class="nome mono">${i.nome}</span><span class="desc">${i.d}</span>${chips(i)}</span><span class="trend">${stelle(i)}</span></button>`).join('');
+
+$('#elenco').children[2].after(document.querySelector('.reel'));
+
+function apri(i) {
+  const cerca = encodeURIComponent(i.nome.slice(1) + ' skill');
+  const video = [['TikTok','tiktok','https://www.tiktok.com/search?q='+cerca,'linear-gradient(160deg,#25364f,#0b1220)'],
+    ['Instagram','instagram','https://www.instagram.com/explore/search/keyword/?q='+cerca,'linear-gradient(160deg,#c2476a,#6a2c70)'],
+    ['X','x','https://x.com/search?q='+cerca,'linear-gradient(160deg,#4a5568,#1a202c)']]
+    .map(([n, f, u, bg]) => `<a href="${u}" target="_blank" rel="noopener" style="background:${bg}"><img class="logo" src="assets/${f}.svg" alt=""><img class="play" src="assets/play.svg" alt=""><span>${n}</span></a>`).join('');
+  $('#dentro').innerHTML = `<div class="testa">${ico(i)}<span><span class="mono" style="font-size:17px;display:block">${i.nome}</span><span class="mu" style="font-size:13px">Aggiunta il ${i.data}</span></span><button class="chiudi" data-chiudi aria-label="Chiudi"><img src="assets/chiudi.svg" alt=""></button></div>
+    <p style="margin:14px 0 10px;font-size:16px">${i.d}</p>${chips(i)}
+    ${i.stelle ? `<div class="grande"><span><strong>${STELLA}${i.stelle}</strong><b style="font-size:13px">stelle su GitHub al 14 dic</b></span></div>` : '<div style="height:18px"></div>'}
+    ${i.pc ? `<button class="btn" data-copia="${i.url}"><img src="assets/link.svg" alt="">Copia il link</button><p class="dopo">Aprilo dal computer.</p>`
+           : `<button class="btn" id="vai"><img src="assets/copy.svg" alt="">Copia e apri ${i.app}</button><p class="dopo">${i.incolla ? 'In Muse incolla nella chat e invia.' : 'Se la chat si apre vuota, incolla e invia.'}</p>`}
+    <h3>Cercala qui</h3><div class="video">${video}</div>
+    ${i.pc ? '' : '<details><summary>Il testo che copi</summary><pre></pre></details>'}
+    ${i.repo ? `<details><summary>Installala per sempre, dal computer</summary><ol><li><a href="${i.repo}" target="_blank" rel="noopener">Scarica la skill</a> in zip.</li><li>In Claude apri Customize, poi Skills.</li><li>Add, Upload, scegli il file e accendila.</li></ol></details>` : ''}`;
+  if (!i.pc) {
+    $('#dentro pre').textContent = i.prompt;
+    $('#vai').onclick = () => { copia(i.prompt, 'Testo copiato'); window.open(i.incolla ? i.url : i.url + encodeURIComponent(i.prompt), '_blank', 'noopener'); };
+  }
+  $('#popup').classList.add('on');
+}
+
+/* Pesky: saluta, si mette al lavoro e ogni tanto si distrae (video fatti con Grok il 14/12) */
+const pesky = $('#pesky'), stato = $('#stato');
+const video = { saluta: $('#v-saluta'), extra: $('#v-extra'), lavoro: $('#v-lavora') };
+const DISTRAZIONI = [['banana', 'fa merenda'], ['pesca', 'si gusta una pesca'], ['sonno', 'si è appisolato'], ['telefono', 'sta scrollando'], ['tilt', 'è andato in tilt']];
+let coda = [], timer;
+const parte = (v) => { v.muted = true; v.play().catch(() => {}); };
+function mostraVideo(quale) {
+  Object.entries(video).forEach(([nome, v]) => { v.hidden = nome !== quale; if (nome !== quale) v.pause(); });
+  parte(video[quale]);
+}
+function scritta(testo, cerca) { stato.textContent = testo; stato.className = cerca ? 'puntini' : ''; }
+function lavora() {
+  clearTimeout(timer); mostraVideo('lavoro'); scritta('cercando skill', true);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setTimeout(distrai, 9000 + Math.random() * 6000);
+}
+function distrai() {
+  clearTimeout(timer);
+  if (document.hidden) return lavora();
+  if (!coda.length) coda = [...DISTRAZIONI].sort(() => Math.random() - .5);
+  const [nome, testo] = coda.pop();
+  video.extra.src = 'assets/pesky-' + nome + '.mp4'; mostraVideo('extra'); scritta(testo);
+  timer = setTimeout(lavora, 7000); /* se il video non parte, torna comunque al lavoro */
+}
+function entra() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return lavora();
+  video.saluta.currentTime = 0; mostraVideo('saluta'); scritta('ti saluta');
+  timer = setTimeout(lavora, 7000);
+}
+video.saluta.addEventListener('ended', lavora);
+video.extra.addEventListener('ended', lavora);
+pesky.addEventListener('click', distrai);
+
+let t;
+function avviso(m) { const el = $('.toast'); el.textContent = m; el.classList.add('on'); clearTimeout(t); t = setTimeout(() => el.classList.remove('on'), 1800); }
+function copia(testo, m) { (navigator.clipboard ? navigator.clipboard.writeText(testo) : Promise.reject()).then(() => avviso(m), () => avviso('Non sono riuscito a copiare')); }
+function mostra() {
+  const nome = location.hash.slice(1) || 'lista';
+  document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === nome));
+  $('#popup').classList.remove('on');
+  scrollTo(0, 0);
+}
+const INVITO = 'https://matteoleva.com/link-bio?parola=avvento';
+function presto() {
+  $('#url').blur();
+  $('#dentro').innerHTML = `<div class="testa"><span class="ico" style="background:#dcecfb"><img src="assets/gift.svg" alt=""></span><h2>Arriva presto!</h2><button class="chiudi" data-chiudi aria-label="Chiudi"><img src="assets/chiudi.svg" alt=""></button></div>
+    <p style="margin:16px 0;font-size:16px">Incolli il link di un Reel o di un TikTok e Pesky ti tira fuori la skill.</p>
+    <p style="margin-bottom:14px">Conosci qualcuno a cui serve? Mandagli il calendario.</p>
+    <button class="btn" id="invita"><img src="assets/share.svg" alt="">Invita un amico</button>`;
+  $('#invita').onclick = () => navigator.share
+    ? navigator.share({ text: 'Nel calendario dell’Avvento di Matteo ci sono skill AI già pronte.', url: INVITO }).catch(() => {})
+    : copia(INVITO, 'Link copiato');
+  $('#popup').classList.add('on');
+}
+$('#url').addEventListener('click', presto);
+/* chiusa una volta, non torna; aperta dall'icona, non compare proprio */
+let giaFatto = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+try { giaFatto = giaFatto || localStorage.getItem('pesky-home') === 'no'; } catch {}
+$('#casa').hidden = giaFatto;
+$('#via').onclick = () => { $('#casa').hidden = true; try { localStorage.setItem('pesky-home', 'no'); } catch {} };
+$('#daReel').addEventListener('submit', (e) => { e.preventDefault(); presto(); });
+document.addEventListener('click', (e) => {
+  if (e.target.id === 'popup') return $('#popup').classList.remove('on');
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.apri) apri(ITEMS.find((i) => i.id === b.dataset.apri));
+  if ('chiudi' in b.dataset) $('#popup').classList.remove('on');
+  if (b.dataset.va) { if (location.hash === '#' + b.dataset.va) mostra(); else location.hash = b.dataset.va; }
+  if (b.dataset.copia) copia(b.dataset.copia, 'Link copiato');
+  if (b.dataset.so) {
+    document.querySelectorAll('[data-so]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    $('#ios').hidden = b.dataset.so !== 'ios'; $('#and').hidden = b.dataset.so !== 'and';
+  }
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#popup').classList.remove('on'); });
+addEventListener('hashchange', mostra);
+if (/android/i.test(navigator.userAgent)) $('[data-so=and]').click();
+/* Calendario: la casella N si apre il giorno 13+N. I regali futuri NON stanno nella pagina: si aggiungono qui giorno per giorno */
+const REGALI = {
+  1: { titolo: 'Pesky, il tuo cercatore di skill', testo: 'Il primo regalo ce l’hai in mano. Mettilo sulla Home, così domani apri la casella 2 con un tocco.' }
+};
+const oggi = () => { const d = new Date(); return d < new Date(2026, 11, 14) ? 0 : Math.min(12, Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(2026, 11, 14)) / 864e5 + 1.5)); };
+let aperte = new Set();
+try { aperte = new Set(JSON.parse(localStorage.getItem('pesky-avvento') || '[]')); } catch {}
+const OGGETTI = ['regalo', 'zucchero', 'pupazzo', 'alberi', 'campana', 'razzo', 'pallina', 'cappello', 'banana', 'pesca', 'telefono', 'stella'];
+const COLORI = ['#b5e8d5', '#c3bfe4', '#cfe3ee', '#e3c3ab', '#a9e9b8', '#cdcbf3', '#f3dfb4', '#ffd3d0', '#fff0a8', '#ffd9bd', '#c4ddf4', '#f3dfb4'];
+function casella(n, posto, g) {
+  const aperta = aperte.has(n), libera = n <= g, grande = posto === 0, finale = n === 12 && !grande;
+  const classi = ['casella', aperta ? 'aperta' : libera ? 'pronta' : 'bloccata', grande ? 'grande' : finale ? 'finale' : posto === 5 || posto === 10 ? 'larga' : ''];
+  const segno = aperta ? '<img src="assets/check.svg" alt="">' : libera ? '→' : '<img src="assets/lock.svg" alt="">';
+  const giorno = n === 12 ? 'Natale' : `${13 + n} dic`;
+  return `<button class="${classi.join(' ')}" style="background:${COLORI[n - 1]}" data-casella="${n}" aria-label="Casella ${n}, ${aperta ? 'già aperta' : libera ? 'da aprire' : 'chiusa'}"><strong>${String(n).padStart(2, '0')}</strong><span class="segno">${finale && !libera ? '' : segno}</span><img class="ogg" src="assets/ogg-${OGGETTI[n - 1]}.webp" alt="">${grande ? `<span class="vai">${aperta ? 'Riguarda' : 'Apri il regalo'}</span>` : posto === 5 || posto === 10 || finale ? `<small>${giorno}</small>` : ''}</button>`;
+}
+function calendario() {
+  const g = oggi(), primo = Math.max(1, g);
+  /* la casella di oggi va in testa, grande; le altre in ordine */
+  const ordine = [primo, ...Array.from({ length: 12 }, (_, k) => k + 1).filter((n) => n !== primo)];
+  $('#caselle').innerHTML = ordine.map((n, posto) => casella(n, posto, g)).join('');
+  $('#conto').textContent = `${aperte.size} di 12 aperte`;
+  if (g >= 12) { $('#prossima').textContent = 'Buon Natale! Le caselle sono tutte sbloccate.'; return; }
+  const ora = new Date(), domani = g ? new Date(ora.getFullYear(), ora.getMonth(), ora.getDate() + 1) : new Date(2026, 11, 14);
+  const min = Math.ceil((domani - ora) / 6e4);
+  $('#prossima').textContent = `La casella ${g + 1} si apre tra ${Math.floor(min / 60)} h ${min % 60} min`;
+}
+function festa() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let k = 0; k < 36; k++) {
+    const c = document.createElement('i');
+    c.className = 'coriandolo';
+    c.style.cssText = `left:${Math.random() * 100}vw;background:${['#2f8fe0', '#f5b301', '#e85d5d', '#0f9d58'][k % 4]};animation-delay:${Math.random() * .4}s`;
+    c.addEventListener('animationend', () => c.remove());
+    document.body.append(c);
+  }
+}
+function apriCasella(b) {
+  const n = +b.dataset.casella;
+  if (n > oggi()) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); avviso(`Si apre il ${13 + n} dicembre`); return; }
+  const nuova = !aperte.has(n);
+  aperte.add(n);
+  try { localStorage.setItem('pesky-avvento', JSON.stringify([...aperte])); } catch {}
+  calendario();
+  if (nuova) { festa(); distrai(); scritta('festeggia con te'); }
+  const r = REGALI[n] || { titolo: 'Regalo in preparazione', testo: 'Lo trovi qui e nella mail di quel giorno.' };
+  $('#dentro').innerHTML = `<div class="testa"><span class="ico" style="background:#fff0c2"><img src="assets/gift.svg" alt=""></span><h2>Casella ${n}</h2><button class="chiudi" data-chiudi aria-label="Chiudi"><img src="assets/chiudi.svg" alt=""></button></div>
+    <h3 style="font-size:20px">${r.titolo}</h3><p style="margin-bottom:16px;font-size:16px">${r.testo}</p>
+    ${n === 1 ? '<button class="btn" data-va="guida">Mettilo sulla Home</button>' : ''}`;
+  $('#popup').classList.add('on');
+}
+$('#caselle').addEventListener('click', (e) => { const b = e.target.closest('[data-casella]'); if (b) apriCasella(b); });
+calendario();
+setInterval(calendario, 60000);
+mostra(); entra();
+</script>
+</body>
+</html>
