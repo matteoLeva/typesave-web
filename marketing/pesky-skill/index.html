@@ -5,7 +5,7 @@
 <base href="/marketing/pesky-skill/">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/icona-180.png">
+<link rel="apple-touch-icon" href="assets/pesky-icona-180.png">
 <meta name="apple-mobile-web-app-title" content="Pesky">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f7fb">
@@ -211,7 +211,7 @@ ol.passi{list-style:none;text-align:left}
       <li><span class="n">1</span><span><b>Tocca Condividi</b><small>In basso in Safari. Se non la vedi, tocca i tre puntini.</small></span><span class="tasto"><img src="assets/share.svg" alt=""></span></li>
       <li><span class="n">2</span><span><b>Aggiungi alla schermata Home</b><small>Scorri il menu. A volte è sotto «Vedi altro».</small></span><span class="tasto"><img src="assets/square-plus.svg" alt=""></span></li>
       <li><span class="n">3</span><span><b>Tocca Aggiungi</b><small>Lascia acceso «Apri come app web».</small></span><span class="tasto"><img src="assets/check.svg" alt=""></span></li>
-      <li><span class="n">4</span><span><b>Apri l’icona nuova</b><small>La trovi sulla Home.</small></span><span class="tasto"><img src="assets/pesky.png" alt="" style="width:36px;height:36px;border-radius:50%"></span></li>
+      <li><span class="n">4</span><span><b>Apri l’icona nuova</b><small>La trovi sulla Home.</small></span><span class="tasto"><img src="assets/pesky-icona-192.png" alt="" style="width:36px;height:36px;border-radius:9px"></span></li>
     </ol>
     <p class="mu" style="font-size:13px">Non trovi quelle voci? Forse sei dentro l’app della posta.</p>
     <button class="link" data-copia="https://sssuperfast.com/marketing/pesky-skill">Copia il link e aprimi in Safari</button>
@@ -251,15 +251,15 @@ Lo Spazio deve essere visivamente piacevole, minimale ma ricco di dettagli utili
 
 /* stelle: lette da GitHub il 14/12/2026. Le views dei video entrano quando ci sono quelle vere */
 const ITEMS = [
- {id:'wrapped', nome:'/wrapped', d:'Il riassunto del tuo anno con l’AI.', img:'calendar-days', col:'#fff0c2', app:'ChatGPT', paga:false, pc:false, data:'14 dic',
+ {id:'wrapped', tag:'chatgptwrapped', nome:'/wrapped', d:'Il riassunto del tuo anno con l’AI.', img:'calendar-days', col:'#fff0c2', app:'ChatGPT', paga:false, pc:false, data:'14 dic',
   url:'https://chatgpt.com/?q=', prompt:'Guarda le nostre conversazioni di quest’anno e fammi il mio riassunto: le 3 cose su cui ti ho chiesto più aiuto, una cosa che ho imparato e una che continuo a rimandare. Se di me ricordi poco, dimmelo e fammi 5 domande.'},
- {id:'umano', stelle:'80,5k', nome:'/humanizer', d:'Toglie dai testi le frasi da robot.', img:'pen-line', col:'#d9ecff', app:'Claude', paga:false, pc:false, data:'14 dic',
+ {id:'umano', tag:'humanizer', stelle:'80,5k', nome:'/humanizer', d:'Toglie dai testi le frasi da robot.', img:'pen-line', col:'#d9ecff', app:'Claude', paga:false, pc:false, data:'14 dic',
   url:'https://claude.ai/new?q=', prompt:'Riscrivi il testo che ti incollo qui sotto togliendo tutto quello che suona scritto da un’AI. Tieni il mio tono, non aggiungere niente.\n\nTesto:\n', repo:'https://github.com/blader/humanizer'},
- {id:'cibo', nome:'/calorie', d:'Fotografi il piatto, ti dice calorie e macro.', img:'utensils', col:'#dcf5e7', app:'Muse', paga:false, pc:false, data:'12 dic',
+ {id:'cibo', tag:'museai', nome:'/calorie', d:'Fotografi il piatto, ti dice calorie e macro.', img:'utensils', col:'#dcf5e7', app:'Muse', paga:false, pc:false, data:'12 dic',
   url:'https://muse.ai/', incolla:true, prompt:CIBO},
- {id:'slide', stelle:'1,3k', nome:'/hire-your-mck', d:'Slide da consulente, senza numeri inventati.', img:'presentation', col:'#ffe3d3', app:'Claude', paga:false, pc:false, data:'12 dic',
+ {id:'slide', tag:'claudeskills', stelle:'1,3k', nome:'/hire-your-mck', d:'Slide da consulente, senza numeri inventati.', img:'presentation', col:'#ffe3d3', app:'Claude', paga:false, pc:false, data:'12 dic',
   url:'https://claude.ai/new?q=', prompt:'Devo preparare una presentazione. Prima di scrivere le slide fammi le domande che ti servono, una alla volta. Ogni numero deve avere una fonte: se non ce l’hai, chiedimelo.', repo:'https://github.com/brianlee0113/hire-your-mck'},
- {id:'video', stelle:'1,5k', nome:'/video-effects', d:'Effetti per i video in cui parli in camera.', img:'clapperboard', col:'#ffdbe1', app:'Claude Code', paga:true, pc:true, data:'11 dic',
+ {id:'video', tag:'claudecode', stelle:'1,5k', nome:'/video-effects', d:'Effetti per i video in cui parli in camera.', img:'clapperboard', col:'#ffdbe1', app:'Claude Code', paga:true, pc:true, data:'11 dic',
   url:'https://github.com/Vibha-Ramprakash/claude-video-effects'}
 ];
 
@@ -273,11 +273,12 @@ $('#elenco').innerHTML = ITEMS.map((i) => `<button class="skill" data-apri="${i.
 $('#elenco').children[2].after(document.querySelector('.reel'));
 
 function apri(i) {
-  const cerca = encodeURIComponent(i.nome.slice(1) + ' skill');
-  const video = [['TikTok','tiktok','https://www.tiktok.com/search?q='+cerca,'linear-gradient(160deg,#25364f,#0b1220)'],
-    ['Instagram','instagram','https://www.instagram.com/explore/search/keyword/?q='+cerca,'linear-gradient(160deg,#c2476a,#6a2c70)'],
-    ['X','x','https://x.com/search?q='+cerca,'linear-gradient(160deg,#4a5568,#1a202c)']]
-    .map(([n, f, u, bg]) => `<a href="${u}" target="_blank" rel="noopener" style="background:${bg}"><img class="logo" src="assets/${f}.svg" alt=""><img class="play" src="assets/play.svg" alt=""><span>${n}</span></a>`).join('');
+  /* indirizzi che le app riconoscono come propri (universal link): sul telefono si apre l'app. TikTok apre gli hashtag, non le ricerche */
+  const telefono = matchMedia('(pointer: coarse)').matches;
+  const video = [['TikTok','tiktok','https://www.tiktok.com/tag/'+i.tag,'linear-gradient(160deg,#25364f,#0b1220)'],
+    ['Instagram','instagram','https://www.instagram.com/explore/tags/'+i.tag+'/','linear-gradient(160deg,#c2476a,#6a2c70)'],
+    ['X','x','https://x.com/search?q='+encodeURIComponent('#'+i.tag),'linear-gradient(160deg,#4a5568,#1a202c)']]
+    .map(([n, f, u, bg]) => `<a href="${u}"${telefono ? '' : ' target="_blank"'} rel="noopener" style="background:${bg}"><img class="logo" src="assets/${f}.svg" alt=""><img class="play" src="assets/play.svg" alt=""><span>${n}<br>#${i.tag}</span></a>`).join('');
   $('#dentro').innerHTML = `<div class="testa">${ico(i)}<span><span class="mono" style="font-size:17px;display:block">${i.nome}</span><span class="mu" style="font-size:13px">Aggiunta il ${i.data}</span></span><button class="chiudi" data-chiudi aria-label="Chiudi"><img src="assets/chiudi.svg" alt=""></button></div>
     <p style="margin:14px 0 10px;font-size:16px">${i.d}</p>${chips(i)}
     ${i.stelle ? `<div class="grande"><span><strong>${STELLA}${i.stelle}</strong><b style="font-size:13px">stelle su GitHub al 14 dic</b></span></div>` : '<div style="height:18px"></div>'}
